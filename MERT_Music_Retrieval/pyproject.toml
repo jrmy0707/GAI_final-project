@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=75,<81"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mert-music-retrieval"
+version = "1.0.0"
+description = "Local Windows MERT all-layer music retrieval"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "torch>=2.6,<2.7", "transformers==4.28.1", "nnAudio==0.3.3", "huggingface-hub==0.34.4",
+  "numpy==1.26.4", "pandas==2.2.3", "librosa==0.10.2.post1",
+  "soundfile==0.13.1", "soxr==0.5.0.post1", "imageio-ffmpeg==0.6.0",
+  "gradio==5.49.1", "PyYAML==6.0.2", "tqdm==4.67.1",
+  "sentencepiece==0.2.0", "sacremoses==0.1.1"
+]
+[project.optional-dependencies]
+test = ["pytest==8.3.5"]
+[project.scripts]
+music-retrieval = "music_retrieval.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "mert: real pretrained MERT integration (opt in with MERT_RUN_INTEGRATION=1)",
+  "clap: real pretrained CLAP integration (opt in with CLAP_RUN_INTEGRATION=1)"
+]
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

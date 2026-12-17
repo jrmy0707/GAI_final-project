@@ -1,0 +1,79 @@
+project:
+  schema_version: "1.0"
+paths:
+  audio_root: data/raw/fma_small
+  tracks_csv: data/raw/fma_metadata/tracks.csv
+  index_root: data/indexes
+  model_cache: data/model_cache
+  query_cache: data/query_cache
+  evaluation_dir: data/evaluations
+model:
+  id: m-a-p/MERT-v1-95M
+  revision: null
+  device: auto
+  dtype: float32
+  layers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+audio:
+  sample_rate: 24000
+  max_clip_seconds: 30.0
+  chunk_seconds: 5.0
+  min_segment_seconds: 0.25
+  short_tail_policy: merge_previous
+  mono_policy: mean_channels
+  resample_type: soxr_hq
+  silence_rms_threshold: 0.000001
+  ffmpeg_path: null
+embedding:
+  forward_batch_size: 1
+  temporal_pooling: mean
+  chunk_pooling: duration_weighted_mean
+  normalization: l2_after_aggregation
+  min_l2_norm: 0.000000000001
+retrieval:
+  top_k: 5
+  default_layer: 12
+ui:
+  host: 127.0.0.1
+  port: 7860
+  share: false
+  default_tab: mert_search
+
+clap:
+  enabled: true
+  model_id: laion/larger_clap_music
+  revision: null
+  device: auto
+  dtype: float32
+  sample_rate: 48000
+  max_clip_seconds: 30.0
+  window_seconds: 10.0
+  short_padding: repeatpad
+  projection_dim: 512
+  index_root: data/clap_indexes
+  audio_cache: data/query_cache/clap_audio
+  text_cache: data/query_cache/clap_text
+  normalize_each_window: true
+  window_pooling: duration_weighted_mean
+translation:
+  enabled: true
+  model_id: Helsinki-NLP/opus-mt-zh-en
+  revision: null
+  device: cpu
+  default_language: auto
+  cache_dir: data/query_cache/translation
+  do_sample: false
+  num_beams: 4
+  max_new_tokens: 128
+playlist:
+  default_size: 10
+  min_size: 5
+  max_size: 30
+  default_text_weight: 0.5
+  text_weight_step: 0.05
+  fusion_method: per_query_zscore_v1
+  score_std_epsilon: 1.0e-06
+  max_text_tokens: 256
+runtime:
+  gpu_residency: single_audio_model
+  lazy_load_models: true
+  inference_concurrency: 1

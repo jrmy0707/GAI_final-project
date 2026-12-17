@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-16",
+  "checkpoint": "laion/larger_clap_music",
+  "revision": "a0b4534a14f58e20944452dff00a22a06ce629d1",
+  "transformers": "4.28.1",
+  "index_diagnostic": {
+    "shape": [
+      7996,
+      512
+    ],
+    "random_different_track_cosine_percentiles": {
+      "min": -0.07428319752216339,
+      "p10": 0.8750772356987,
+      "median": 0.9597445726394653,
+      "p90": 0.9873043656349182,
+      "max": 0.9995123147964478
+    },
+    "same_genre_mean_cosine": 0.936133086681366,
+    "different_genre_mean_cosine": 0.9305015206336975,
+    "mean_vector_norm": 0.9649105072021484,
+    "genres": {
+      "Hip-Hop": 1000,
+      "Pop": 1000,
+      "Folk": 1000,
+      "International": 1000,
+      "Experimental": 999,
+      "Rock": 999,
+      "Electronic": 999,
+      "Instrumental": 999
+    }
+  },
+  "real_model_probe": {
+    "log_mel_shape": [
+      1001,
+      64
+    ],
+    "reference_shape": [
+      1001,
+      64
+    ],
+    "log_mel_mae": 3.8713199046469526e-07,
+    "log_mel_max_abs_diff": 7.62939453125e-06,
+    "waveform_rms": 0.15126444399356842,
+    "waveform_peak": 0.8972554802894592,
+    "genre_probe": {
+      "note": "Diagnostic only: FMA labels overlap; not a validated quality metric.",
+      "top1_agreement": 0.13806903451725863,
+      "prediction_counts": {
+        "Instrumental": 4555,
+        "International": 3384,
+        "Pop": 36,
+        "Electronic": 21
+      },
+      "per_true_genre": {
+        "Hip-Hop": 0.0,
+        "Pop": 0.002,
+        "Folk": 0.0,
+        "International": 0.603,
+        "Experimental": 0.0,
+        "Rock": 0.0,
+        "Electronic": 0.0,
+        "Instrumental": 0.4994994994994995
+      },
+      "score_min": -0.05993318930268288,
+      "score_max": 0.06661662459373474,
+      "score_mean": -0.0009118994930759072,
+      "text_pairwise_cosines": [
+        [
+          1.0000001192092896,
+          0.9997707605361938,
+          0.9997586011886597,
+          0.9997363090515137,
+          0.9997488260269165,
+          0.9997668862342834,
+          0.9997699856758118,
+          0.9998042583465576
+        ],
+        [
+          0.9997707605361938,
+          1.000000238418579,
+          0.9999227523803711,
+          0.9999067783355713,
+          0.9999144077301025,
+          0.9999241828918457,
+          0.9999242424964905,
+          0.9998303055763245
+        ],
+        [
+          0.9997586011886597,
+          0.9999227523803711,
+          1.000000238418579,
+          0.999894380569458,
+          0.9999157786369324,
+          0.9999363422393799,
+          0.9999004602432251,
+          0.9998277425765991
+        ],
+        [
+          0.9997363090515137,
+          0.9999067783355713,
+          0.999894380569458,
+          1.0000004768371582,
+          0.9998999834060669,
+          0.9999004006385803,
+          0.9999189376831055,
+          0.9998239278793335
+        ],
+        [
+          0.9997488260269165,
+          0.9999144077301025,
+          0.9999157786369324,
+          0.9998999834060669,
+          1.0,
+          0.9999310970306396,
+          0.999901294708252,
+          0.9998418092727661
+        ],
+        [
+          0.9997668862342834,
+          0.9999241828918457,
+          0.9999363422393799,
+          0.9999004006385803,
+          0.9999310970306396,
+          1.000000238418579,
+          0.9999111890792847,
+          0.9998619556427002
+        ],
+        [
+          0.9997699856758118,
+          0.9999242424964905,
+          0.9999004602432251,
+          0.9999189376831055,
+          0.999901294708252,
+          0.9999111890792847,
+          1.0000001192092896,
+          0.9998351335525513
+        ],
+        [
+          0.9998042583465576,
+          0.9998303055763245,
+          0.9998277425765991,
+          0.9998239278793335,
+          0.9998418092727661,
+          0.9998619556427002,
+          0.9998351335525513,
+          1.000000238418579
+        ]
+      ]
+    },
+    "processor_reference_embedding_cosine": 0.9999999403953552,
+    "unrelated_prompt_probe": {
+      "prompts": [
+        "a heavy metal guitar solo",
+        "a slow sad piano ballad",
+        "a female opera singer",
+        "fast electronic dance music"
+      ],
+      "pairwise_cosines": [
+        [
+          0.9999999403953552,
+          0.9994345903396606,
+          0.9992661476135254,
+          0.9990086555480957
+        ],
+        [
+          0.9994345903396606,
+          1.000000238418579,
+          0.9994736313819885,
+          0.9992185831069946
+        ],
+        [
+          0.9992661476135254,
+          0.9994736313819885,
+          1.0000001192092896,
+          0.9993651509284973
+        ],
+        [
+          0.9990086555480957,
+          0.9992185831069946,
+          0.9993651509284973,
+          0.9999997615814209
+        ]
+      ],
+      "off_diagonal_min": 0.9990086555480957,
+      "off_diagonal_max": 0.9994736313819885,
+      "off_diagonal_mean": 0.9992945194244385,
+      "top10_ids": [
+        [
+          10983,
+          49064,
+          83960,
+          146070,
+          9721,
+          49062,
+          145068,
+          134094,
+          145067,
+          49061
+        ],
+        [
+          49064,
+          10983,
+          83960,
+          146070,
+          9721,
+          49062,
+          145068,
+          134094,
+          145067,
+          49061
+        ],
+        [
+          49064,
+          10983,
+          83960,
+          146070,
+          9721,
+          49062,
+          145068,
+          134094,
+          145067,
+          49061
+        ],
+        [
+          10983,
+          49064,
+          83960,
+          146070,
+          9721,
+          49062,
+          145068,
+          134094,
+          145067,
+          49061
+        ]
+      ],
+      "all_prompt_top10_intersection": 10
+    }
+  },
+  "external_issue": "https://github.com/embeddings-benchmark/mteb/issues/5069",
+  "conclusion": "Current text embeddings are near-constant across semantically different English music descriptions; all four text-only top-10 candidate sets are identical. Exact underlying checkpoint/conversion/runtime cause still requires reference inference comparison.",
+  "checks_scope": "Genre probe is diagnostic only; FMA genre labels overlap and do not constitute a validated playlist relevance benchmark.",
+  "production_changes": false,
+  "mert_index_unchanged": true,
+  "clap_current": "clap_20261207T173155_79556365"
+}

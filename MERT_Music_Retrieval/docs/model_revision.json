@@ -1,0 +1,1 @@
+{"created_at":"2026-11-28T12:20:31.169964+08:00","model_id":"m-a-p/MERT-v1-95M","processor":{"_processor_class":null,"do_normalize":true,"feature_extractor_type":"Wav2Vec2FeatureExtractor","feature_size":1,"padding_side":"right","padding_value":0,"return_attention_mask":true,"sampling_rate":24000},"revision":"12af15fef9d0ac838c3f475bfbbf26d2060dd4f5","schema_version":"1.0"}

@@ -1,0 +1,14 @@
+.venv/
+.runtime/
+.uv-cache/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+data/**
+!data/**/.gitkeep
+logs/**
+!logs/.gitkeep
+config.yaml
+config.cpu.yaml
+*.pyc

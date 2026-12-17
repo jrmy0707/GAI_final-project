@@ -1,0 +1,19 @@
+# Install the chosen PyTorch wheel FIRST; this file never selects a torch wheel.
+transformers==4.28.1
+# 4.28.1's official remote-code import check requires nnAudio, even when
+# MERT config.feature_extractor_cqt=false. No CQT is instantiated or used.
+nnAudio==0.3.3
+huggingface-hub==0.34.4
+numpy==1.26.4
+pandas==2.2.3
+librosa==0.10.2.post1
+soundfile==0.13.1
+soxr==0.5.0.post1
+imageio-ffmpeg==0.6.0
+gradio==5.49.1
+PyYAML==6.0.2
+tqdm==4.67.1
+pytest==8.3.5
+setuptools==80.9.0
+sentencepiece==0.2.0
+sacremoses==0.1.1

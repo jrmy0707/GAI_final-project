@@ -1,0 +1,1 @@
+﻿query_id,source_name,source_sha256,start_sample_24k,end_sample_24k,sample_rate,used_duration_sec,layer,feature_config_hash,index_build_id,timestamp,processing_seconds,search_seconds,rank,track_id,score,title,artist,genre_top,overall_similarity_1_to_5,timbre_notes,rhythm_mood_notes,comments
